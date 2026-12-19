@@ -6,32 +6,48 @@
 <meta name="theme-color" content="#f8f4ef">
 <title>Wedding Invitation</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f8f4ef;font-family:Georgia,serif;overflow:hidden}
-#stage{position:relative;width:100%;height:100dvh;min-height:100%;display:grid;place-items:center}
-#invite{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f8f4ef;opacity:1;transition:opacity .8s ease}
-#cover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:transparent;pointer-events:none;transition:opacity .8s ease,visibility .8s ease}
-
-#open{pointer-events:auto;position:absolute;left:50%;bottom:max(7vh,28px);transform:translateX(-50%);border:1px solid #8b735c;background:#fffaf4;color:#4c3b2c;padding:14px 24px;border-radius:30px;font-size:14px;letter-spacing:2px;box-shadow:0 5px 20px #0002;white-space:nowrap}
-#cover.opening{animation:openCover 1.15s ease forwards;transform-origin:top center}
-#invite.visible{opacity:1}
-@keyframes openCover{0%{transform:perspective(900px) rotateX(0);opacity:1}55%{transform:perspective(900px) rotateX(-28deg);opacity:1}100%{transform:perspective(900px) rotateX(-85deg);opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#cover,#invite{transition:none}#cover.opening{animation:none;opacity:0;visibility:hidden}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#f8f4ef;overflow:hidden}
+#stage{position:relative;width:100%;height:100vh;height:100dvh;display:grid;place-items:center;background:#f8f4ef}
+.page{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
+.art{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+#home{opacity:0;visibility:hidden;transition:opacity .75s ease}
+#envelope{z-index:2;border:0;padding:0;background:#f8f4ef;cursor:pointer;transform-origin:top center; -webkit-tap-highlight-color:transparent}
+#envelope:focus-visible{outline:3px solid #9b8064;outline-offset:-6px}
+#envelope.opening{animation:envelopeOpen 1.25s cubic-bezier(.65,0,.35,1) forwards}
+#home.visible{opacity:1;visibility:visible}
+@keyframes envelopeOpen{
+  0%{transform:perspective(1200px) rotateX(0deg) scale(1);opacity:1}
+  38%{transform:perspective(1200px) rotateX(-22deg) scale(.98);opacity:1}
+  100%{transform:perspective(1200px) rotateX(-82deg) scale(.94);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #envelope.opening{animation:none;opacity:0;visibility:hidden}
+ #home{transition:none}
+}
 </style>
 </head>
 <body>
 <main id="stage">
-<iframe id="invite" title="Wedding invitation design" src="https://www.canva.com/design/DAHeLSjXYa8/SOfPjBGjurMq4QCHjETtBQ/view?embed" allowfullscreen loading="eager"></iframe>
-<section id="cover" aria-label="Open wedding invitation">
-<button id="open" type="button">OPEN INVITATION</button>
-</section>
+  <section id="home" class="page" aria-label="Wedding invitation homepage">
+    <img class="art" src="HOME_20261219_221320_0000.png" alt="Wedding invitation homepage">
+  </section>
+  <button id="envelope" class="page" type="button" aria-label="Tap to open the wedding invitation">
+    <img class="art" src="YOU%20ARE%20INVITED_20261219_221300_0000.png" alt="Tap to open this wedding invitation">
+  </button>
 </main>
 <script>
-const cover=document.getElementById('cover');
-const invite=document.getElementById('invite');
-document.getElementById('open').addEventListener('click',()=>{
-  invite.classList.add('visible');
-  cover.classList.add('opening');
-  setTimeout(()=>{cover.style.display='none';},1200);
+const envelope=document.getElementById('envelope');
+const home=document.getElementById('home');
+let opened=false;
+envelope.addEventListener('click',()=>{
+  if(opened)return;
+  opened=true;
+  home.classList.add('visible');
+  envelope.classList.add('opening');
+  window.setTimeout(()=>{
+    envelope.style.display='none';
+  },1300);
 });
 </script>
 </body>
