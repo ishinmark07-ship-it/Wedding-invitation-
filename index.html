@@ -16,6 +16,7 @@ body{overflow:hidden}
 #home.visible{opacity:1;visibility:visible}
 .art-wrap{position:relative;width:min(100vw,70.85vh);width:min(100vw,70.85dvh);aspect-ratio:1366/1928;max-height:100%;flex:none}
 .art{display:block;width:100%;height:100%;object-fit:contain}
+.panel-art{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;margin:8px auto 24px}
 #envelope{z-index:2;border:0;padding:0;background:var(--paper);cursor:pointer;transform-origin:top center;-webkit-tap-highlight-color:transparent}
 #envelope .art{width:100%;height:100%;object-fit:contain}
 #envelope.opening{animation:envelopeOpen 1.25s cubic-bezier(.65,0,.35,1) forwards}
@@ -80,8 +81,8 @@ envelope.addEventListener('click',()=>{
 });
 const pages={
   rsvp:`<div class="eyebrow">Kindly Respond</div><h1>RSVP</h1><p>We would be delighted to celebrate with you. Please let us know if you can join us.</p><hr class="rule"><form id="rsvp-form"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required placeholder="Enter your full name"><label for="attendance">Will you attend?</label><select id="attendance" name="attendance" required><option value="">Please select</option><option>Joyfully accepts</option><option>Regretfully declines</option></select><label for="guests">Number of guests</label><select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select><label for="message">Message (optional)</label><textarea id="message" name="message" placeholder="Leave a message for the couple"></textarea><button class="submit-btn" type="submit">Prepare RSVP</button><div id="form-note" role="status"></div></form>`,
-  story:`<div class="eyebrow">A Journey of Love</div><h1>Our Story</h1><hr class="rule"><p>Every love story is beautiful, and ours is still being written.</p><p>Our story and photos will be added here.</p>`,
-  details:`<div class="eyebrow">Celebrate With Us</div><h1>The Details</h1><hr class="rule"><h2>Wedding Day</h2><p>Wedding date and time will be added here.</p><h2>Venue</h2><p>Venue address and map will be added here.</p><h2>Dress Code</h2><p>Dress code and guest reminders will be added here.</p>`
+  story:`<div class="eyebrow">A Journey of Love</div><h1>Our Story</h1><img class="panel-art" src="OUR%20STORY_20261219_224421_0000.png" alt="Our Story wedding page design">`,
+  details:`<div class="eyebrow">Celebrate With Us</div><h1>The Details</h1><img class="panel-art" src="DETAILS_20261219_224356_0000.png" alt="Wedding details page design">`
 };
 function showPage(name){
   panelContent.innerHTML=pages[name]||'';
