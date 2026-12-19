@@ -8,10 +8,10 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f8f4ef;font-family:Georgia,serif;overflow:hidden}
 #stage{position:relative;width:100%;height:100dvh;min-height:100%;display:grid;place-items:center}
-#invite{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f8f4ef;opacity:0;transition:opacity .8s ease}
-#cover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#f8f4ef;transition:opacity .8s ease,visibility .8s ease}
-#cover img{width:100%;height:100%;object-fit:contain}
-#open{position:absolute;left:50%;bottom:max(7vh,28px);transform:translateX(-50%);border:1px solid #8b735c;background:#fffaf4;color:#4c3b2c;padding:14px 24px;border-radius:30px;font-size:14px;letter-spacing:2px;box-shadow:0 5px 20px #0002;white-space:nowrap}
+#invite{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f8f4ef;opacity:1;transition:opacity .8s ease}
+#cover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:transparent;pointer-events:none;transition:opacity .8s ease,visibility .8s ease}
+
+#open{pointer-events:auto;position:absolute;left:50%;bottom:max(7vh,28px);transform:translateX(-50%);border:1px solid #8b735c;background:#fffaf4;color:#4c3b2c;padding:14px 24px;border-radius:30px;font-size:14px;letter-spacing:2px;box-shadow:0 5px 20px #0002;white-space:nowrap}
 #cover.opening{animation:openCover 1.15s ease forwards;transform-origin:top center}
 #invite.visible{opacity:1}
 @keyframes openCover{0%{transform:perspective(900px) rotateX(0);opacity:1}55%{transform:perspective(900px) rotateX(-28deg);opacity:1}100%{transform:perspective(900px) rotateX(-85deg);opacity:0;visibility:hidden}}
